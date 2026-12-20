@@ -9,5 +9,7 @@ services:
     App\Form\:
         resource: ../src/Form/
 
-    App\Service\:
-        resource: ../src/Service/
+    App\Service\CoverStorage:
+        arguments:
+            # Папка для загруженных обложек.
+            $directory: '%kernel.project_dir%/var/covers'

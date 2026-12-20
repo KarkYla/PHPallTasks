@@ -16,6 +16,7 @@ final class Version20261220205059 extends AbstractMigration
 
     public function up(Schema $schema): void
     {
+        // Сначала создаём таблицы жанров и студий.
         $this->addSql('CREATE TABLE genre (
             id INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL,
             name VARCHAR(80) NOT NULL
@@ -26,6 +27,7 @@ final class Version20261220205059 extends AbstractMigration
             name VARCHAR(80) NOT NULL
         )');
 
+        // Игра хранит номера своего жанра и студии.
         $this->addSql('CREATE TABLE game (
             id INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL,
             title VARCHAR(120) NOT NULL,
@@ -61,6 +63,7 @@ final class Version20261220205059 extends AbstractMigration
 
     public function down(Schema $schema): void
     {
+        // При откате сначала удаляем таблицу, которая ссылается на справочники.
         $this->addSql('DROP TABLE game');
         $this->addSql('DROP TABLE genre');
         $this->addSql('DROP TABLE studio');

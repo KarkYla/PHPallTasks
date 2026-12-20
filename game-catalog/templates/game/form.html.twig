@@ -1,6 +1,10 @@
 {% extends 'base.html.twig' %}
 
-{% set heading = is_new ? 'Добавить игру' : 'Редактировать игру' %}
+{% if is_new %}
+    {% set heading = 'Добавить игру' %}
+{% else %}
+    {% set heading = 'Редактировать игру' %}
+{% endif %}
 
 {% block title %}{{ heading }}{% endblock %}
 
@@ -19,6 +23,7 @@
         {{ form_row(form.studio) }}
         {{ form_row(form.cover) }}
         <p><button type="submit">Сохранить</button></p>
+    {# Здесь Symfony добавляет скрытое поле с кодом защиты. #}
     {{ form_end(form) }}
 
     {% if is_new %}

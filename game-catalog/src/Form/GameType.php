@@ -18,18 +18,21 @@ class GameType extends AbstractType
 {
     public function buildForm(FormBuilderInterface $builder, array $options): void
     {
+        // Пустое название становится строкой, которую проверит Game.
         $builder->add('title', TextType::class, [
             'label' => 'Название',
             'empty_data' => '',
             'attr' => ['maxlength' => 120],
         ]);
 
+        // Для года используем поле с целыми числами.
         $builder->add('releaseYear', IntegerType::class, [
             'label' => 'Год выпуска',
             'invalid_message' => 'Введите год целым числом.',
             'attr' => ['min' => 1950, 'max' => 2100],
         ]);
 
+        // Варианты жанра и студии берутся из базы.
         $builder->add('genre', EntityType::class, [
             'class' => Genre::class,
             'choice_label' => 'name',
@@ -66,6 +69,7 @@ class GameType extends AbstractType
 
     public function configureOptions(OptionsResolver $resolver): void
     {
+        // Symfony записывает значения полей в объект Game.
         $resolver->setDefaults([
             'data_class' => Game::class,
             'csrf_message' => 'Форма устарела. Отправьте её ещё раз.',

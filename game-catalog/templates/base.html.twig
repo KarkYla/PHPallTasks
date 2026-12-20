@@ -12,6 +12,7 @@
     </nav>
 
     <main>
+        {# Сообщения показываются один раз после перенаправления. #}
         {% for message in app.flashes('success') %}
             <p role="status">{{ message }}</p>
         {% endfor %}

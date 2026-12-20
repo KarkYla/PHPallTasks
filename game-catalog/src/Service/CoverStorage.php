@@ -2,51 +2,57 @@
 
 namespace App\Service;
 
-use Symfony\Component\DependencyInjection\Attribute\Autowire;
 use Symfony\Component\Filesystem\Exception\IOException;
 use Symfony\Component\Filesystem\Filesystem;
 use Symfony\Component\HttpFoundation\File\UploadedFile;
 
 class CoverStorage
 {
-    public function __construct(
-        #[Autowire('%kernel.project_dir%/var/covers')]
-        private string $directory,
-        private Filesystem $filesystem,
-    ) {
+    private string $directory;
+    private Filesystem $filesystem;
+
+    public function __construct(string $directory, Filesystem $filesystem)
+    {
+        $this->directory = $directory;
+        $this->filesystem = $filesystem;
     }
 
     public function save(UploadedFile $cover): string
     {
+        // Форма уже проверила, что это JPEG или PNG.
         $extension = 'jpg';
         if ($cover->getMimeType() === 'image/png') {
             $extension = 'png';
         }
 
-        // У каждой загрузки своё имя, даже если исходные имена совпали.
-        $filename = bin2hex(random_bytes(16)) . '.' . $extension;
+        // Случайное имя нужно, чтобы файлы не перезаписывали друг друга.
+        $randomBytes = random_bytes(16);
+        $filename = bin2hex($randomBytes) . '.' . $extension;
         $cover->move($this->directory, $filename);
 
         return $filename;
     }
 
-    public function path(string $filename): string
+    public function getPath(string $filename): string
     {
         return $this->directory . '/' . $filename;
     }
 
     public function remove(?string $filename): bool
     {
+        // Игра может быть без обложки.
         if ($filename === null) {
             return true;
         }
 
-        try {
-            $this->filesystem->remove($this->path($filename));
+        $path = $this->getPath($filename);
 
-            return true;
+        try {
+            $this->filesystem->remove($path);
         } catch (IOException) {
             return false;
         }
+
+        return true;
     }
 }
