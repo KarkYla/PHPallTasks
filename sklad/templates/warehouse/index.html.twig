@@ -1,0 +1,34 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Склады{% endblock %}
+
+{% block body %}
+    <h1>Склады</h1>
+
+    {% if warehouses is empty %}
+        <p>Складов пока нет.</p>
+    {% else %}
+        <table>
+            <thead>
+                <tr>
+                    <th scope="col">Название</th>
+                    <th scope="col">Адрес</th>
+                    <th scope="col">Количество товаров</th>
+                    <th scope="col">Действие</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for warehouse in warehouses %}
+                    <tr>
+                        <td>{{ warehouse.name }}</td>
+                        <td>{{ warehouse.address }}</td>
+                        <td>{{ warehouse.productCount }}</td>
+                        <td>
+                            <a href="{{ path('product_new', {warehouse: warehouse.id}) }}">Добавить товар</a>
+                        </td>
+                    </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    {% endif %}
+{% endblock %}

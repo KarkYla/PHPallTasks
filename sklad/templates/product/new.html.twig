@@ -1,0 +1,18 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Добавить товар{% endblock %}
+
+{% block body %}
+    <h1>Добавить товар</h1>
+
+    {{ form_start(form) }}
+        {{ form_errors(form) }}
+        {{ form_row(form.name) }}
+        {{ form_row(form.description) }}
+        {{ form_row(form.price) }}
+        {{ form_row(form.weight) }}
+        {{ form_row(form.warehouse) }}
+        <p><button type="submit">Сохранить товар</button></p>
+    {# form_end добавляет скрытое поле с кодом защиты. #}
+    {{ form_end(form) }}
+{% endblock %}
