@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="ru">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{% block title %}Каталог игр{% endblock %}</title>
+</head>
+<body>
+    <nav aria-label="Главное меню">
+        <a href="{{ path('game_index') }}">Каталог игр</a>
+        <a href="{{ path('game_new') }}">Добавить игру</a>
+    </nav>
+
+    <main>
+        {% for message in app.flashes('success') %}
+            <p role="status">{{ message }}</p>
+        {% endfor %}
+
+        {% for message in app.flashes('error') %}
+            <p role="alert">{{ message }}</p>
+        {% endfor %}
+
+        {% block body %}{% endblock %}
+    </main>
+</body>
+</html>

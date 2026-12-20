@@ -1,0 +1,4 @@
+framework:
+    session: true
+    csrf_protection: true
+    default_locale: ru

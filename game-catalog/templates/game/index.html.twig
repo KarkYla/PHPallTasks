@@ -1,0 +1,18 @@
+{% extends 'base.html.twig' %}
+
+{% block body %}
+    <h1>Каталог игр</h1>
+
+    {% if games is empty %}
+        <p>В каталоге пока нет игр.</p>
+    {% else %}
+        <ul>
+            {% for game in games %}
+                <li>
+                    <a href="{{ path('game_show', {id: game.id}) }}">{{ game.title }}</a>
+                    ({{ game.releaseYear }}) — {{ game.genre.name }}, {{ game.studio.name }}
+                </li>
+            {% endfor %}
+        </ul>
+    {% endif %}
+{% endblock %}

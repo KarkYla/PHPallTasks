@@ -1,0 +1,29 @@
+{% extends 'base.html.twig' %}
+
+{% set heading = is_new ? 'Добавить игру' : 'Редактировать игру' %}
+
+{% block title %}{{ heading }}{% endblock %}
+
+{% block body %}
+    <h1>{{ heading }}</h1>
+
+    {% if game.coverFilename %}
+        <p>Чтобы сохранить текущую обложку, оставьте поле загрузки пустым.</p>
+    {% endif %}
+
+    {{ form_start(form) }}
+        {{ form_errors(form) }}
+        {{ form_row(form.title) }}
+        {{ form_row(form.releaseYear) }}
+        {{ form_row(form.genre) }}
+        {{ form_row(form.studio) }}
+        {{ form_row(form.cover) }}
+        <p><button type="submit">Сохранить</button></p>
+    {{ form_end(form) }}
+
+    {% if is_new %}
+        <p><a href="{{ path('game_index') }}">Отмена</a></p>
+    {% else %}
+        <p><a href="{{ path('game_show', {id: game.id}) }}">Отмена</a></p>
+    {% endif %}
+{% endblock %}

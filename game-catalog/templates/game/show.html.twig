@@ -1,0 +1,33 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}{{ game.title }}{% endblock %}
+
+{% block body %}
+    <h1>{{ game.title }}</h1>
+
+    {% if game.coverFilename %}
+        <p>
+            <img src="{{ path('game_cover', {id: game.id}) }}" alt="Обложка игры {{ game.title }}" width="240">
+        </p>
+    {% endif %}
+
+    <dl>
+        <dt>Год выпуска</dt>
+        <dd>{{ game.releaseYear }}</dd>
+        <dt>Жанр</dt>
+        <dd>{{ game.genre.name }}</dd>
+        <dt>Студия</dt>
+        <dd>{{ game.studio.name }}</dd>
+        <dt>Добавлена</dt>
+        <dd>{{ game.createdAt|date('d.m.Y H:i') }}</dd>
+        <dt>Обновлена</dt>
+        <dd>{{ game.updatedAt|date('d.m.Y H:i') }}</dd>
+    </dl>
+
+    <p><a href="{{ path('game_edit', {id: game.id}) }}">Редактировать</a></p>
+
+    <form method="post" action="{{ path('game_delete', {id: game.id}) }}">
+        <input type="hidden" name="_token" value="{{ csrf_token('delete_game_' ~ game.id) }}">
+        <button type="submit">Удалить игру</button>
+    </form>
+{% endblock %}
